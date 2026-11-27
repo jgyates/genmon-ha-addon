@@ -28,7 +28,8 @@ ARG BUILD_VERSION
 
 # No .git: a git pull would change a copy that is lost on restart. The web UI "Update" rebuilds
 # the app instead (genmon-update); genmon-source and genmon-commit tell it whether genmon changed.
-# genmon-version (version, commit, date) is logged at startup.
+# genmon-version (version, commit, date) is logged at startup. .git/HEAD alone (the commit) lets
+# genmon show its Code Hash on the About page; git does not treat it as a repository.
 RUN echo "App ${BUILD_VERSION}: downloading genmon ${GENMON_REF}" \
     && git clone --depth 1 --branch "${GENMON_REF}" "${GENMON_REPO}" /genmon \
     && mkdir -p /usr/share/genmon-ha \
@@ -36,7 +37,9 @@ RUN echo "App ${BUILD_VERSION}: downloading genmon ${GENMON_REF}" \
         > /usr/share/genmon-ha/genmon-version \
     && git -C /genmon rev-parse HEAD > /usr/share/genmon-ha/genmon-commit \
     && printf '%s\n%s\n' "${GENMON_REPO}" "${GENMON_REF}" > /usr/share/genmon-ha/genmon-source \
-    && rm -rf /genmon/.git /tmp/genmon-refs
+    && rm -rf /genmon/.git /tmp/genmon-refs \
+    && mkdir /genmon/.git \
+    && cp /usr/share/genmon-ha/genmon-commit /genmon/.git/HEAD
 
 # Installed one by one so a Pi-only package that fails to build on amd64 doesn't break the image
 RUN grep -vE '^[[:space:]]*(#|$)' /genmon/requirements.txt | while read -r req; do \

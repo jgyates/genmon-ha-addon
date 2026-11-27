@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.15
+
+- Genmon's **About** page now shows the genmon commit as **Code Hash**, and it is included when you submit logs and registers. Before, it always showed `Unknown` in the app (genmon discussion #1597).
+
 ## 0.1.14
 
 - Genmon's **About → Update Software** button now works in the app. If a newer genmon is on GitHub, it rebuilds the app with it (like **⋮ → Rebuild**); if genmon is already up to date, it only restarts genmon. Settings and logs in `/data` are kept. The app log shows `Update:` lines with the result.
